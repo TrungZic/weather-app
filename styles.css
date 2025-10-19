@@ -1,0 +1,175 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  height: 100vh; /* Chiều cao = 100% khung nhìn */
+  display: flex;
+  justify-content: center; /* Căn giữa ngang */
+  align-items: center;     /* Căn giữa dọc */
+}
+
+/* 🧱 Hộp chính (container)
+   - Là khung bao quanh toàn bộ nội dung app
+   - Có nền trắng trong suốt nhẹ, bo tròn, bóng đổ và hiệu ứng mờ
+*/
+.container {
+  background: rgba(255, 255, 255, 0.9); /* Trắng trong suốt */
+  backdrop-filter: blur(12px); /* Làm mờ nền phía sau (hiệu ứng kính mờ) */
+  border-radius: 20px; /* Bo góc mềm mại */
+  padding: 30px 40px; /* Khoảng cách bên trong */
+  width: 400px;
+  max-width: 90%; /* Giúp co giãn trên điện thoại */
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Đổ bóng */
+  animation: fadeIn 0.8s ease; /* Hiệu ứng xuất hiện mượt mà */
+}
+
+/* 🌤️ Tiêu đề chính */
+h1 {
+  color: #333;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+/* 🔍 Khu vực tìm kiếm (search box)
+   - Chứa input, nút bấm, và menu chọn đơn vị
+   - Sử dụng flexbox để căn đều và có khoảng cách giữa các phần tử
+*/
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* Ô nhập thành phố */
+.search-box input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 55%;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease; /* Hiệu ứng mượt khi thay đổi */
+}
+
+/* Khi focus vào ô nhập (đang gõ) */
+.search-box input:focus {
+  border-color: #4c9aff;
+  box-shadow: 0 0 5px rgba(76, 154, 255, 0.5);
+}
+
+/* Nút tìm kiếm & nút định vị */
+.search-box button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4c9aff;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+/* Khi di chuột qua nút */
+.search-box button:hover {
+  background: #2b7de9;
+}
+
+/* Menu chọn đơn vị đo (°C hoặc °F) */
+.search-box select {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #4c9aff;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Khi rê chuột qua menu */
+.search-box select:hover {
+  background: #2b7de9;
+}
+
+/* 🌦️ Khu vực hiển thị kết quả thời tiết */
+#weatherBox {
+  margin-top: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.5s ease;
+}
+
+/* Tên thành phố */
+#weatherBox h2 {
+  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+/* Biểu tượng thời tiết */
+#weatherBox img {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 8px;
+}
+
+/* Các thông tin chi tiết (nhiệt độ, độ ẩm, gió, ...) */
+#weatherBox p {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ⚠️ Thông báo lỗi (khi không tìm thấy thành phố hoặc lỗi API) */
+.error {
+  color: #d9534f;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+  box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.1);
+}
+
+/* 🌐 Footer */
+footer {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Liên kết trong footer */
+footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Ẩn phần chưa cần hiển thị (áp dụng cho weatherBox & errorMsg) */
+.hidden {
+  display: none;
+}
+
+/* 💫 Hiệu ứng xuất hiện (fade-in) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,84 @@
+<!-- 
+  🌤️ ỨNG DỤNG THỜI TIẾT - Weather App
+  ➤ Mục tiêu: Hiển thị thời tiết của một thành phố (hoặc vị trí hiện tại)
+  ➤ Công nghệ: HTML + CSS + JavaScript (dùng API của OpenWeatherMap)
+-->
+
+<!DOCTYPE html>
+<html lang="vi"> <!-- Ngôn ngữ trang web là tiếng Việt -->
+<head>
+  <meta charset="UTF-8" /> <!-- Mã hóa ký tự Unicode (hiển thị tiếng Việt không lỗi font) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <!-- Giúp giao diện hiển thị tốt trên cả điện thoại và máy tính -->
+
+  <title>Ứng dụng Thời tiết</title> <!-- Tiêu đề hiển thị trên tab trình duyệt -->
+
+  <!-- Liên kết tới file CSS để định dạng giao diện -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- 
+    Thẻ <main> là nội dung chính của trang.
+    Class "container" dùng để căn giữa và tạo hộp bao ngoài (được định nghĩa trong CSS)
+  -->
+  <main class="container">
+
+    <!-- Tiêu đề chính của ứng dụng -->
+    <h1>🌤️ Ứng dụng Thời tiết</h1>
+
+    <!-- KHU VỰC TÌM KIẾM -->
+    <div class="search-box">
+      <!-- Ô nhập tên thành phố -->
+      <input 
+        type="text" 
+        id="cityInput" 
+        placeholder="Nhập tên thành phố..." 
+      />
+
+      <!-- Nút tìm kiếm theo tên thành phố -->
+      <button id="searchBtn">Tìm</button>
+
+      <!-- Nút lấy vị trí hiện tại bằng định vị GPS -->
+      <button id="geoBtn" title="Lấy vị trí hiện tại">📍</button>
+
+      <!-- Chọn đơn vị nhiệt độ: °C (metric) hoặc °F (imperial) -->
+      <select id="unitSelect">
+        <option value="metric">°C</option>
+        <option value="imperial">°F</option>
+      </select>
+    </div>
+
+    <!-- KHU VỰC HIỂN THỊ KẾT QUẢ THỜI TIẾT -->
+    <!-- Mặc định bị ẩn (class "hidden"), chỉ hiện khi có dữ liệu -->
+    <div id="weatherBox" class="hidden">
+      <!-- Tên thành phố và quốc gia -->
+      <h2 id="cityName"></h2>
+
+      <!-- Biểu tượng thời tiết (do API trả về) -->
+      <img id="weatherIcon" alt="weather icon" />
+
+      <!-- Mô tả ngắn: ví dụ "mây rải rác", "trời quang đãng" -->
+      <p id="description"></p>
+
+      <!-- Các thông tin chi tiết -->
+      <p>Nhiệt độ: <span id="temp"></span></p>
+      <p>Cảm giác thực tế: <span id="feelsLike"></span></p>
+      <p>Độ ẩm: <span id="humidity"></span>%</p>
+      <p>Tốc độ gió: <span id="wind"></span> m/s</p>
+    </div>
+
+    <!-- Thông báo lỗi (ví dụ: không tìm thấy thành phố, lỗi API, v.v.) -->
+    <p id="errorMsg" class="error hidden"></p>
+
+    <!-- Chân trang: ghi nguồn dữ liệu -->
+    <footer>
+      Powered by 
+      <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a>
+    </footer>
+  </main>
+
+  <!-- Liên kết tới file JavaScript xử lý logic -->
+  <script src="app.js"></script>
+</body>
+</html>
